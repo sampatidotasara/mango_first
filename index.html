@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+ <head>
+    <title>FRUIT RECIPE WEBSITE</title>
+ </head>
+ <style>
+ header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ }
+ .logo{
+ font-size:25px;
+ font:Arial,sans-serial;
+ }
+ .navig button{
+ margin-left:50px;
+ padding:10px 10px;
+ }
+.mango{
+width:900px;
+background-image:url("https://img.taste.com.au/J6wxBVCQ/taste/2016/11/mango-with-yoghurt-and-almond-praline-26024-1.jpeg");
+background-position:center;
+background-repeat:no-repeat;
+background-size:cover;
+padding:270px;
+}
+ </style>
+ <body>
+    <header class="sticky-header">
+     <div class ="logo" >FruitBloom 🌸🍍</div>
+     <div class="navig">
+     <nav>
+    <button><a href="#Home">Home</a> </button>
+      <button><a href="#About">About</a> </button>
+       <button><a href="#Recipes"> Recipes</a> </button>
+         <button><a href="#Contact">Contact</a> </button>
+         <button onclick="saveDetails()">Save</button>
+        </nav>
+        </div>
+        </div>
+        </header>
+  
+        <section class="section">
+        <div class ="mango">
+        <h1 style="text-align:center;color:Red;">"WELCOME TO FRUITBLOOM !!"</h1>
+        <h4 style="text-align:center;color:black;">"Fresh Recipes. Exotic Flavors. Global Fruits."</h4>
+        <button style="color:green;text-items:center;margin-left:260px;text-align:center;color:voilet;border:1;">EXPLORE NOW</button>
+        </div>
+        </section>
+        <section class="section" id="About">
+        <div style="margin-left:1100px;" class="container-about-flex">
+        <img src="https://i.pinimg.com/originals/b4/f4/f7/b4f4f7a3eb4099fe404fd377e86c19c5.jpg" width="400px" padding:=900px alt="mango">
+        </div>
+       <div  style="margin-top:-300px;">
+        <h4>FruitBloom.com will be an all-in-one hub for fruit lovers.</h4>
+        <p>It will combine:</p>
+        <ul>
+        <p>Delicious recipes using both common and exotic fruits.</p>
+        <p>Fruit encyclopedia with origins, taste descriptions, and fun trivia.</p>
+        <p>Buying guides and seasonal availability calendars.</p>
+        <p>Interactive tools like a “Find Fruits Near You” map.</p>
+        </ul>
+        </div>
+        </section>
+        <section class ="section" id="Recipes">
+        <div style="display:flex; gap:40px; flex-wrap: wrap; align-items: flex-start;" class="container-about-flex">
+        <div style="text-align:center">
+         <img src="https://1.bp.blogspot.com/-x6I29vg2mKU/WQlUpdDnExI/AAAAAAAAHyc/hGFDP3lph7wYnwCttFMEgJBeXOWx2jgdwCLcB/s1600/00000000000000000000000000000000000000000000000000000%25281%2529.jpg"  width=220px alt=" Mandinotes">
+          <p>  Blend mango pulp with yogurt, sugar, and cardamom powder.</p>
+          </div>
+          <div style="text-align:center">
+          <img src="https://insanelygoodrecipes.com/wp-content/uploads/2020/09/Homemade-Mango-Tart.png" alt="mango cake" width=220px alt="mango cake">
+          <p> Cream cheese filling layered with mango purée and biscuit base</p>
+          </div>
+         <div style="text-align:center">
+          <img src="https://insanelygoodrecipes.com/wp-content/uploads/2020/10/mango_dessert-1170x611.jpg" width=600px alt="mango lasi">
+          <p>Blend ripe mango pulp with milk or yogurt, honey, and a dash of cardamom</p>
+          </div>
+          </div>
+        </section>
+        <section class="section" id="Contact">
+        <div class="container-about-flex">
+        <h2>Join As Volunter</h2><br><br>
+        <input type="text" id="name" name="name" placeholder="Enter the name of volunteer"><br><br>
+         <input type="mail" id="email" name="email" placeholder="Enter the email of volunteer"><br><br>
+          <input type="text" id="text" name="text" placeholder="Enter the text of volunteer"><br><br>
+          <input type="submit" id="submit" name="submit"><br><br>
+       </div>
+        </section>
+         <script>
+        function saveDetails(){
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let text = document.getElementById("text").value;
+
+            if(!name || !email || !text){
+                alert("Please fill in all details");
+                return;
+            }
+
+            localStorage.setItem("name", name);
+            localStorage.setItem("email", email);
+            localStorage.setItem("text", text);
+
+            alert("Details saved successfully!");
+        }
+
+        // Load saved data on page load
+        window.onload = function() {
+            document.getElementById("name").value = localStorage.getItem("name") || "";
+            document.getElementById("email").value = localStorage.getItem("email") || "";
+            document.getElementById("text").value = localStorage.getItem("text") || "";
+        }
+    </script>
+ </body>
+</html>
